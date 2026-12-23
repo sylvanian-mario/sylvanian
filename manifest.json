@@ -1,11 +1,11 @@
 {
-  "name": "sylvanian_wiki",
-  "short_name": "sylvanian_wiki",
+  "name": "Sylvanian Families Wiki",
+  "short_name": "Sylvanian",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FF005F",
-  "description": "Build cross-platform apps in Python",
+  "description": "Wiki de Sylvanian Families con listas Quiero/Tengo",
   "orientation": "natural",
   "prefer_related_applications": false,
   "icons": [
