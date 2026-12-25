@@ -16,7 +16,7 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Sylvanian Families Wiki">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon-192.png">
 
@@ -95,6 +95,21 @@ flet.assetBase="/sylvanian/";
 </script>
 
   <script src="python.js"></script>
+<meta name="theme-color" content="#FBF7F0">
+  <script>
+    (function () {
+      // La app es siempre clara: evita que cargue en negro con el móvil en modo oscuro.
+      var mm = window.matchMedia.bind(window);
+      window.matchMedia = function (q) { return mm(/prefers-color-scheme:\s*dark/.test(q) ? "not all" : q); };
+      function fix() {
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          if (m.content !== "#FBF7F0") m.content = "#FBF7F0";
+        });
+      }
+      new MutationObserver(fix).observe(document.head,
+        {childList: true, subtree: true, attributes: true, attributeFilter: ["content"]});
+    })();
+  </script>
 </head>
 
 <body>
@@ -106,7 +121,7 @@ flet.assetBase="/sylvanian/";
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #ffffff;
+        background: #FBF7F0;
       }
 
       #loading img {
@@ -118,7 +133,7 @@ flet.assetBase="/sylvanian/";
 
       @media (prefers-color-scheme: dark) {
         #loading {
-          background: #121212;
+          background: #FBF7F0;
         }
       }
     </style>
