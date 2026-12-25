@@ -98,6 +98,9 @@ flet.assetBase="/sylvanian/";
 <meta name="theme-color" content="#FBF7F0">
   <script>
     (function () {
+      // Android ya enseña el logo al abrir la app instalada: aquí no se repite, solo un círculo de carga.
+      if (/Android/.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches)
+        document.documentElement.classList.add("sin-logo");
       // La app es siempre clara: evita que cargue en negro con el móvil en modo oscuro.
       var mm = window.matchMedia.bind(window);
       window.matchMedia = function (q) { return mm(/prefers-color-scheme:\s*dark/.test(q) ? "not all" : q); };
@@ -110,6 +113,14 @@ flet.assetBase="/sylvanian/";
         {childList: true, subtree: true, attributes: true, attributeFilter: ["content"]});
     })();
   </script>
+  <style>
+    .sin-logo #loading img { display: none; }
+    .sin-logo #loading::after {
+      content: ""; width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #E1EDE4; border-top-color: #2F6B4F; animation: girar 1s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+  </style>
 </head>
 
 <body>
